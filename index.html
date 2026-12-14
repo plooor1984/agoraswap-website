@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AgoraSwap — privacy-friendly, peer-to-peer trading of Monero, other cryptocurrencies and cash. Non-custodial, built on the open-source Haveno platform.">
+<title>AgoraSwap - Buy and sell Monero, crypto and cash. Privately. Peer to peer.</title>
+<link rel="icon" type="image/svg+xml" href="logo-exchange.svg">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1d1d1f;
+    --muted: #6e6e73;
+    --surface: #f5f5f7;
+    --border: rgba(0, 0, 0, 0.08);
+    --accent: #0071e3;
+    --accent-hover: #0077ed;
+    --radius: 18px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 22px;
+  }
+
+  /* ---- Header ---- */
+  header {
+    background: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+  }
+  header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .wordmark img {
+    display: block;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+    margin-left: 28px;
+  }
+  nav a:hover { color: var(--text); }
+  nav a:first-child { margin-left: 0; }
+
+  /* ---- Sections ---- */
+  section { padding: 96px 0; }
+  section.surface { background: var(--surface); }
+
+  h1 {
+    font-size: clamp(40px, 7vw, 64px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+  }
+  h2 {
+    font-size: clamp(30px, 5vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  h3 {
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .lede {
+    font-size: clamp(19px, 2.5vw, 24px);
+    color: var(--muted);
+    max-width: 44em;
+    margin-top: 18px;
+    margin-bottom: 32px;
+  }
+  .section-intro {
+    color: var(--muted);
+    font-size: 19px;
+    max-width: 42em;
+    margin-bottom: 48px;
+  }
+
+  /* ---- Buttons ---- */
+  .btn {
+    display: inline-block;
+    padding: 13px 28px;
+    border-radius: 980px;
+    font-size: 17px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { background: var(--surface); }
+
+  /* ---- Main ---- */
+  #main { text-align: left; padding: 120px 0 110px; }
+  .main-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* ---- Feature cards ---- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+  }
+  section.surface .card { border-color: transparent; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+  .card p { color: var(--muted); font-size: 16px; }
+
+  /* ---- Downloads ---- */
+  .download-group { margin-bottom: 20px; }
+  .download-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+  }
+  .download-card p { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .download-card .btn { white-space: nowrap; }
+  .download-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+  .download-buttons .btn { padding: 11px 22px; font-size: 16px; }
+  .download-note {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 24px;
+  }
+  .download-note a { color: var(--accent); text-decoration: none; }
+  .download-note a:hover { text-decoration: underline; }
+
+  /* ---- Fees ---- */
+  .fee-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .fee-tile {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    text-align: center;
+  }
+  .fee-tile .amount {
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .fee-tile .amount span { font-size: 0.55em; font-weight: 500; color: var(--muted); }
+  .fee-tile p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  .fees-note { color: var(--muted); font-size: 14px; margin-top: 28px; }
+
+  /* ---- FAQ ---- */
+  .faq-list { max-width: 720px; }
+  details {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 20px 24px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    position: relative;
+    padding-right: 48px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--accent);
+    line-height: 1;
+  }
+  details[open] summary::after { content: "–"; }
+  details p {
+    color: var(--muted);
+    padding: 0 24px 22px;
+    font-size: 16px;
+  }
+
+  /* ---- Footer ---- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0 48px;
+  }
+  footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+  footer nav a {
+    display: inline-flex;
+    align-items: center;
+    color: var(--muted);
+  }
+  footer nav a:hover { color: var(--text); }
+  footer nav svg { display: block; }
+  .copyright { color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 640px) {
+    section { padding: 64px 0; }
+    #main { padding: 80px 0 72px; text-align: center; }
+    .main-actions { justify-content: center; }
+    .lede { margin-left: auto; margin-right: auto; }
+    .download-card { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a class="wordmark" href="#main"><img src="logo-exchange.svg" alt="AgoraSwap logo">AgoraSwap</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#fees">Fees</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section id="main">
+    <div class="container">
+      <h1>Buy and sell Monero, crypto and&nbsp;cash. Privately. Peer&nbsp;to&nbsp;peer.</h1>
+      <p class="lede">AgoraSwap is a privacy-friendly, peer-to-peer trading network for Monero, other cryptocurrencies and cash. No accounts, no identity checks, no intermediaries — built on the open-source Haveno platform you run on your own machine.</p>
+      <div class="main-actions">
+        <a class="btn btn-primary" href="#downloads">Download the client</a>
+        <a class="btn btn-secondary" href="#faq">Learn more</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="surface">
+    <div class="container">
+      <h2>Designed for privacy.</h2>
+      <p class="section-intro">Trading should belong to the people trading. AgoraSwap connects peers directly and never stands between them and their money.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Privacy first</h3>
+          <p>Trades settle in Monero, the most private digital currency, and all traffic is routed through the Tor network by default.</p>
+        </article>
+        <article class="card">
+          <h3>Peer to peer</h3>
+          <p>A decentralized network with no servers in the middle. You trade directly with other people, on your terms.</p>
+        </article>
+        <article class="card">
+          <h3>Non-custodial</h3>
+          <p>Funds are protected by multisignature escrow. AgoraSwap operators never take custody of your money — you always remain in control.</p>
+        </article>
+        <article class="card">
+          <h3>Open source</h3>
+          <p>Built on Haveno, free and open-source software. Contribute, build & audit the code yourself or run your own software.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="downloads">
+    <div class="container">
+      <h2>Get the client.</h2>
+      <p class="section-intro">Download the AgoraSwap client for your platform. All releases are published on GitHub.</p>
+
+      <!-- NOTE: All download URLs below are PLACEHOLDERS. Replace the
+           github.com/agoraswap/haveno-agoraswap URLs with the real
+           release base path and version tag before publishing. -->
+
+      <div class="download-group">
+        <div class="download-card">
+          <div>
+            <h3>Windows</h3>
+            <p>x86_64 installer</p>
+          </div>
+          <div class="download-buttons">
+            <a class="btn btn-primary" href="https://github.com/plooor1984/agoraswap/releases/download/v1.14.0-test2/haveno-v1.14.0-windows-x86_64-installer.exe">Download</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="download-group">
+        <div class="download-card">
+          <div>
+            <h3>macOS</h3>
+            <p>Apple Silicon (aarch64) and Intel (x86_64)</p>
+          </div>
+          <div class="download-buttons">
+            <a class="btn btn-primary" href="https://github.com/plooor1984/agoraswap/releases/download/v1.14.0-test2/haveno-v1.14.0-macos-aarch64-installer.dmg">Download (Apple silicon)</a>
+            <a class="btn btn-primary" href="https://github.com/plooor1984/agoraswap/releases/download/v1.14.0-test2/haveno-v1.14.0-macos-x86_64-installer.dmg">Download (Intel)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="download-group">
+        <div class="download-card">
+          <div>
+            <h3>Linux</h3>
+            <p>x86_64 — AppImage, Flatpak, .deb and .rpm packages</p>
+          </div>
+          <div class="download-buttons">
+            <a class="btn btn-primary" href="https://github.com/plooor1984/agoraswap/releases/download/v1.14.0-test2/haveno-v1.14.0-linux-x86_64.AppImage">AppImage</a>
+            <a class="btn btn-primary" href="https://github.com/plooor1984/agoraswap/releases/download/v1.14.0-test2/haveno-v1.14.0-linux-x86_64.flatpak">Flatpak</a>
+            <a class="btn btn-primary" href="https://github.com/plooor1984/agoraswap/releases/download/v1.14.0-test2/haveno-v1.14.0-linux-x86_64-installer.deb">.deb</a>
+            <a class="btn btn-primary" href="https://github.com/plooor1984/agoraswap/releases/download/v1.14.0-test2/haveno-v1.14.0-linux-x86_64-installer.rpm">.rpm</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- <div class="download-group">
+        <div class="download-card">
+          <div>
+            <h3>Android</h3>
+            <p>APK for supported architectures</p>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/plooor1984/agoraswap/releases/download/v1.14.0-test2/haveno-v1.14.0-linux-x86_64-installer.apk">Download</a>
+        </div>
+      </div> -->
+
+      <p class="download-note">Always verify the SHA-256 checksums of your download. They are published on the <a href="https://github.com/plooor1984/agoraswap/releases">releases page</a>, together with ARM builds and signatures.</p>
+    </div>
+  </section>
+
+  <section id="fees" class="surface">
+    <div class="container">
+      <h2>0 fees</h2>
+         <p class="section-intro">For the first 6 months there will be zero fees and afterwards will always stay below 1% (maker + taker).</p>
+      <!-- <p class="section-intro">You only pay when you trade. Fees keep the network running and support the open-source development of Haveno and Monero.</p> -->
+
+      <div class="fee-tiles">
+        <div class="fee-tile">
+          <div class="amount">0.0<span>%</span></div>
+          <p>Maker fee</p>
+        </div>
+        <div class="fee-tile">
+          <div class="amount">0.0<span>%</span></div>
+          <p>Taker fee, crypto offers</p>
+        </div>
+        <div class="fee-tile">
+          <div class="amount">0.0<span>%</span></div>
+          <p>Taker fee, cash offers</p>
+        </div>
+      </div>
+      <!-- <p class="fees-note">Low fees keep the trading experience fair and the network sustainable.</p> -->
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <h2>Questions?</h2>
+      <p class="section-intro">The most common questions about AgoraSwap, answered.</p>
+      <div class="faq-list">
+        <details open>
+          <summary>What is AgoraSwap?</summary>
+          <p>AgoraSwap is a peer-to-peer trading network for Monero, other cryptocurrencies and cash. It is a Haveno instance: you run the open-source client on your own computer and connect directly to other traders over the Tor network. There is no central exchange holding your funds.</p>
+        </details>
+        <details>
+          <summary>How does peer-to-peer trading work?</summary>
+          <p>One trader publishes an offer (for example, "sell Monero for cash in Berlin" or "buy Monero with SEPA transfer"). A peer accepts it, and the trade is protected by a multisignature escrow on the Monero blockchain. Once the agreed fiat or crypto payment has been made, the escrow releases the funds to the buyer. The whole thing happens directly between the two traders, with no company in between.</p>
+        </details>
+        <details>
+          <summary>Do I need to verify my identity?</summary>
+          <p>No. AgoraSwap does not require any account, sign-up or identity verification. You create a local profile in the client and trade pseudonymously. You are responsible for following the laws of your own jurisdiction.</p>
+        </details>
+        <details>
+          <summary>Which currencies and payment methods are supported?</summary>
+          <p>Cash settlement is in Monero. Offers can involve fiat payment methods such as bank transfer (SEPA), PayPal, or cash by mail or in person, as well as other cryptocurrencies like Bitcoin, Litecoin or stablecoins — depending on the offers available on the network.</p>
+        </details>
+        <details>
+          <summary>Is my money safe?</summary>
+          <p>Your funds are in multisignature escrow during a trade, not in a company account. If a dispute arises, it is resolved by arbitration in Haveno's built-in dispute-resolution system. The AgoraSwap operator never takes custody of your money.</p>
+        </details>
+        <details>
+          <summary>What is a maker and what is a taker?</summary>
+          <p>The maker creates an offer and pays the maker fee (0.1%). The taker accepts an existing offer and pays the taker fee, which is lower for crypto offers than for cash offers. See the fees section above.</p>
+        </details>
+        <details>
+          <summary>How long does a trade take?</summary>
+          <p>Crypto trades usually complete within minutes. Fiat trades depend on the chosen payment method — a bank or online transfer takes as long as the payment itself, while cash by mail can take several days. Offers state their time limits upfront.</p>
+        </details>
+        <details>
+          <summary>Where can I use AgoraSwap?</summary>
+          <p>The network is open worldwide. Because trading is decentralized and regulated differently from place to place, it is your responsibility to make sure your trades comply with the laws that apply to you.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <nav>
+      <!-- NOTE: Community/contact links are PLACEHOLDERS. -->
+      <a href="https://github.com/plooor1984/agoraswap" aria-label="AgoraSwap on GitHub">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.77 1.05.77 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+        </svg>
+        &nbsp;Github
+      </a>
+      <!-- <a href="#">SimpleX chat</a> -->
+      <a href="mailto:ploor@proton.me" aria-label="Email AgoraSwap">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-hidden="true">
+          <rect x="2.75" y="4.75" width="18.5" height="14.5" rx="2.5"/>
+          <path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>
+        </svg>
+        &nbsp;Contact
+      </a>
+    </nav>
+    <p class="copyright">© 2026 AgoraSwap. Built on Haveno, free and open-source software.</p>
+  </div>
+</footer>
+
+</body>
+</html>
